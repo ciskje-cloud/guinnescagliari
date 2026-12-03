@@ -1,0 +1,39 @@
+name: Compila APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Estrai lo zip del progetto
+        run: |
+          ZIP=$(ls *.zip | head -1)
+          echo "Zip trovato: $ZIP"
+          unzip -o "$ZIP" -d sorgente
+          PROJ=$(dirname "$(find sorgente -name settings.gradle.kts | head -1)")
+          echo "Progetto in: $PROJ"
+          echo "PROJ=$PROJ" >> $GITHUB_ENV
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compila l'APK
+        run: |
+          cd "$PROJ"
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Pubblica l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GuinnessCagliari-apk
+          path: ${{ env.PROJ }}/app/build/outputs/apk/debug/app-debug.apk
