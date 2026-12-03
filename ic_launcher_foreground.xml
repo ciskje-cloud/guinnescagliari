@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pinta di stout stilizzata (disegno originale) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- corpo scuro della birra -->
+    <path
+        android:fillColor="#FF2B1A12"
+        android:pathData="M38,44 L70,44 L67,80 Q66.5,84 62,84 L46,84 Q41.5,84 41,80 Z" />
+
+    <!-- schiuma color crema -->
+    <path
+        android:fillColor="#FFF3E6C8"
+        android:pathData="M36,30 L72,30 L70.6,44 L37.4,44 Z" />
+
+    <!-- riflesso sul vetro -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M42,46 L45,46 L44,78 L42.5,78 Z" />
+
+    <!-- bordo dorato -->
+    <path
+        android:strokeColor="#FFD4A84B"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M36,30 L72,30 L67,80 Q66.5,84 62,84 L46,84 Q41.5,84 41,80 Z" />
+</vector>
